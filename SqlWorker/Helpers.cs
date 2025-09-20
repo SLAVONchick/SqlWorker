@@ -213,9 +213,11 @@ namespace SqlWorker
         /// <param name="dr">The DataReader with results</param>
         /// <param name="ordinal">The index of the column</param>
         /// <returns>The result of `string` type</returns>
-		public static string	GetNullableString(this IDataReader dr,	int ordinal) { return dr[ordinal] != DBNull.Value ? dr[ordinal].ToString()	: null; }
-        
-		/// <summary>
+		public static string GetNullableString(this IDataReader dr,	int ordinal) { return dr[ordinal] != DBNull.Value ? dr[ordinal].ToString()	: null; }
+
+        public static T[] GetNullableArray<T>(this IDataReader dr, int ordinal) { return dr[ordinal] != DBNull.Value ? (T[])dr[ordinal] : null; }
+
+        /// <summary>
 		/// Creates custom mapping, that can be used in bulk insert
 		/// </summary>
 		/// <param name="irregular">Mapping of property names to db column names; properties not from this mapping would not be bulk copied</param>
